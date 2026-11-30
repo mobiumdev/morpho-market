@@ -29,6 +29,7 @@ let bugs: [Bug] = [
     Bug(id: "slow-catalog", what: "The catalog appears after 8 seconds."),
     Bug(id: "lost-delivery", what: "Going back from payment resets delivery to standard."),
     Bug(id: "stale-code-message", what: "A code refused after another refused code keeps the first one's message."),
+    Bug(id: "config-reset", what: "Rotating or switching dark mode goes back to the catalog and forgets the checkout."),
 ]
 let bugIDs = Set(bugs.map(\.id))
 

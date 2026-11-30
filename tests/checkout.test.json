@@ -208,6 +208,16 @@
       {"tap": "testid=product_hat"}, {"tap": "testid=addToCart"}, {"tap": "testid=viewCart"},
       {"fill": {"target": "testid=codeField", "text": "WELCOME10"}}, {"tap": "testid=applyCode"},
       {"wait_for": {"target": "testid=codeMessage", "condition": "text", "text": "That code has already been used.", "exact": true}}
+    ]},
+    {"name": "the address survives a change to dark mode",
+     "steps": [
+      {"appearance": "light"},
+      {"tap": "testid=product_mug"}, {"tap": "testid=addToCart"}, {"tap": "testid=viewCart"},
+      {"tap": "testid=checkoutBtn"}, {"tap": "testid=ship_standard"}, {"tap": "testid=continueDelivery"},
+      {"fill": {"target": "testid=field_name", "text": "Ada Lovelace"}},
+      {"appearance": "dark", "description": "a configuration change: Android recreates the activity"},
+      {"wait_for": {"target": "testid=field_name", "condition": "value", "text": "Ada Lovelace"}},
+      {"appearance": "light"}
     ]}
   ]
 }
