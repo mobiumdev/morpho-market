@@ -33,6 +33,9 @@ struct MorphoMarketApp: App {
 struct RootView: View {
     @Environment(Shop.self) private var shop
     @Environment(Router.self) private var router
+    @Environment(CheckoutState.self) private var checkout
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         @Bindable var router = router
@@ -61,5 +64,18 @@ struct RootView: View {
             .tag(Tab.orders)
         }
         .tint(morpho)
+        // The config-reset bug: a theme change starts over, as an Android
+        // activity does when its state lives and dies with it. The store
+        // supports portrait alone, so rotating cannot reach it here. Only
+        // while active: iOS draws a backgrounded app in both appearances for
+        // the app switcher, and that is no theme change of the person's.
+        .onChange(of: colorScheme) {
+            guard shop.bug("config-reset"), scenePhase == .active else { return }
+            router.shop = []
+            router.cart = []
+            router.orders = []
+            router.tab = .shop
+            checkout.clear()
+        }
     }
 }

@@ -6,6 +6,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
+import androidx.activity.viewModels
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
@@ -35,17 +36,34 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
+import androidx.lifecycle.ViewModel
+
+/** Where the user is and what they typed, which a rotation or a theme change must not lose. */
+class KeptState : ViewModel() {
+    val nav = Nav()
+    val checkout = CheckoutState()
+}
 
 class MainActivity : ComponentActivity() {
     private lateinit var shop: Shop
-    private val nav = Nav()
-    private val checkout = CheckoutState()
+    private val kept: KeptState by viewModels()
+    private lateinit var nav: Nav
+    private lateinit var checkout: CheckoutState
     private var linkError by mutableStateOf<String?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         shop = Shop(getSharedPreferences("shop", MODE_PRIVATE))
-        intent?.data?.let(::handleLink)
+        // The config-reset bug: state that lives and dies with the activity.
+        if (shop.bug("config-reset")) {
+            nav = Nav()
+            checkout = CheckoutState()
+        } else {
+            nav = kept.nav
+            checkout = kept.checkout
+        }
+        // A recreated activity is handed the link it was launched with again.
+        if (savedInstanceState == null) intent?.data?.let(::handleLink)
         setContent { App(shop, nav, checkout, linkError, onLinkErrorSeen = { linkError = null }) }
     }
 

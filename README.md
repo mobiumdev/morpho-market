@@ -120,7 +120,7 @@ to #217, the last reproduced and confirmed in #218.
 | `spec/` | The pricing rules as a reference (`pricing.py`), the catalog, and the shared pricing cases |
 | `android/` | Four Gradle modules: `shared`, the store's logic (catalog, pricing, checkout, the bug switch), whose unit tests run the shared cases; `ui`, the screens and product photographs; `app`, the phone app (`dev.mobium.shop`); and `tv`, the TV app (`dev.mobium.shop.tv`) |
 | `ios/` | The SwiftUI app (`dev.mobium.shop`), an XcodeGen project, with unit tests over the same cases |
-| `tests/` | One Mobium test suite for both phone platforms (`shop.test.json`, 15 tests; `checkout.test.json`, 11 tests), the configs, and the bug matrix (`matrix.sh`, `score.py`) |
+| `tests/` | One Mobium test suite for both phone platforms (`shop.test.json`, 15 tests; `checkout.test.json`, 12 tests), the configs, and the bug matrix (`matrix.sh`, `score.py`) |
 | `tests-tv/` | The TV's test, driven with the remote (`tv.test.json`), and its config. A folder of its own: `mobium test` reads every test file under the folder it is given |
 | `evidence/` | The bug matrix's results on both platforms; see [evidence/README.md](evidence/README.md) |
 
@@ -339,9 +339,10 @@ as a TV's keyboard would type it.
 
 ## The bug switch
 
-Sixteen deliberate bugs, each a plausible mistake in a checkout: a code
+Eighteen deliberate bugs, each a plausible mistake in a checkout: a code
 applied twice, tax taken before the discount, a declined card that places an
-order, a price sort that compares text, and more. [SPEC.md](SPEC.md) lists
+order, a price sort that compares text, a checkout forgotten when the phone
+turns, and more. [SPEC.md](SPEC.md) lists
 them all, with what each breaks. They are switched by a deep link:
 
 ```sh
@@ -377,6 +378,16 @@ the seventeenth bug at `bfcb09f`; a test added can only catch more. The same
 tests catch each bug on both platforms. `slow-catalog`, a catalog that
 appears after 8 seconds, fails every test on both. The seventeenth,
 `stale-code-message`, was added on 2026-10-17.
+
+The eighteenth, `config-reset`, was added on 2026-11-30, after the Android
+app was found doing it unasked: rotating the phone or switching dark mode
+mid-checkout went back to the catalog and lost the typed address, since the
+activity Android recreates held the checkout. The app now keeps it, and the
+bug puts the old behavior back. On the Android 17 emulator and the iOS 27
+simulator, with Mobium at `9e1f7e2`, the new test, "the address survives a
+change to dark mode", passed with no bug on and failed with `config-reset`
+on, and the suite passed 27 of 27 with no bug on. iOS supports portrait
+only, so there the bug answers dark mode alone.
 
 **On a TV**, the one test (Android TV emulator, Android 14): with no bug on
 it passes, and it catches 3 of the 16 bugs it was run against

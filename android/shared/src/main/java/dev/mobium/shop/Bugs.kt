@@ -23,6 +23,7 @@ val BUGS: List<Bug> = listOf(
     Bug("slow-catalog", "The catalog appears after 8 seconds."),
     Bug("lost-delivery", "Going back from payment resets delivery to standard."),
     Bug("stale-code-message", "A code refused after another refused code keeps the first one's message."),
+    Bug("config-reset", "Rotating or switching dark mode goes back to the catalog and forgets the checkout."),
 )
 
 val BUG_IDS: Set<String> = BUGS.map { it.id }.toSet()

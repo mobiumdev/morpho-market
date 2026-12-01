@@ -258,6 +258,7 @@ link is also the reset for a real iPhone, which has no clear-data. A hidden
 | `slow-catalog` | the catalog appears after 8 s, after every launch and every reset | a test that does not wait |
 | `lost-delivery` | going back from payment resets delivery to standard | the review's shipping |
 | `stale-code-message` | a code refused after another refused code keeps the first one's message | codes refused, each saying why — only while one session types them in turn |
+| `config-reset` | rotating, or switching dark mode, mid-checkout goes back to the catalog and forgets the address | the address survives a change to dark mode |
 
 A test suite is scored by which of these bugs it catches: each must fail at
 least one test, and with none on, every test must pass.
