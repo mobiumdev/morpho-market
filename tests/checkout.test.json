@@ -210,6 +210,7 @@
       {"wait_for": {"target": "testid=codeMessage", "condition": "text", "text": "That code has already been used.", "exact": true}}
     ]},
     {"name": "the address survives a change to dark mode",
+     "needs": ["appearance"],
      "steps": [
       {"appearance": "light"},
       {"tap": "testid=product_mug"}, {"tap": "testid=addToCart"}, {"tap": "testid=viewCart"},
