@@ -1,0 +1,6 @@
+{
+  "testDir": ".",
+  "projects": [
+    {"name": "mac", "device": "macos", "driver": "macos"}
+  ]
+}

@@ -293,6 +293,39 @@ One test changed for the panel: "out of stock" scrolls to Add to Cart, which
 sits below the fold on a panel (#5). It has been run on the simulator only,
 not a real headset.
 
+## On a Mac
+
+The Mac app is the iPhone app's model and screens, compiled for macOS
+(`ios/MorphoMarketMac/`), in a window with a sidebar, a Store menu and its
+shortcuts. The ids and the app id, `dev.mobium.shop`, are the iPhone's, so
+the shared tests drive it.
+
+| | |
+| --- | --- |
+| <img src="docs/media/mac-catalog.png" width="400" alt="The store on a Mac: a sidebar with Shop, Cart and Orders, and the catalog in four columns"> | <img src="docs/media/mac-product.png" width="400" alt="The Logo Tee on a Mac: the photograph beside its sizes, quantity and Add to cart"> |
+
+Build it with Xcode and XcodeGen, from `ios/`:
+
+```sh
+xcodegen generate
+xcodebuild -project MorphoMarket.xcodeproj -scheme MorphoMarketMac -configuration Release \
+  -destination 'generic/platform=macOS' -derivedDataPath build build
+```
+
+Then open `build/Build/Products/Release/Morpho Market.app` in a macOS
+virtual machine, and run the shared tests there:
+
+```sh
+tests/mac.sh
+```
+
+It leaves out the steps that put a phone's on-screen keyboard away. 25 of
+the 27 tests pass on macOS 26.6.2, with Mobium 0.2.0rc2. The other two ask
+for what Mobium does not do on a Mac: switching dark mode, and setting a
+two-thumb slider. With `tax-before-discount` and `stale-badge` switched on,
+three more tests fail, as they should. It has been run in a virtual machine
+only.
+
 ## In a car
 
 There is no car build either: the Android app runs unchanged on Android

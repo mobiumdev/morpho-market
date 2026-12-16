@@ -291,7 +291,7 @@ struct ProductView: View {
         ZStack(alignment: .bottom) {
             ScrollView {
                 HStack(alignment: .top, spacing: 40) {
-                if layout.wideProduct { ProductImage(id: p.id).frame(width: 560, height: 560) }
+                if layout.wideProduct { ProductImage(id: p.id).frame(width: layout.wideImageSize, height: layout.wideImageSize) }
                 VStack(alignment: .leading, spacing: 12) {
                     if !layout.wideProduct { ProductImage(id: p.id).frame(height: 170) }
                     Text(p.name).font(.title2).accessibilityIdentifier("productTitle")
@@ -481,6 +481,11 @@ struct CartView: View {
             }
         }
         .accessibilityIdentifier("cartList")
+        #if os(macOS)
+        // A Mac's list keeps its place as rows go, and left "Your cart is
+        // empty" above its top edge: an empty cart is a new list.
+        .id(shop.cart.isEmpty)
+        #endif
         #if os(iOS)
         .navigationTitle("Cart")
         .navigationBarTitleDisplayMode(.inline)
