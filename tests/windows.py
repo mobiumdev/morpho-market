@@ -4,9 +4,9 @@
 
 The app's name is its program's on Windows, and the steps that put a phone's
 on-screen keyboard away are left out: a PC has none. Every other step runs as
-written. Run it in a Windows virtual machine: Mobium refuses any other
-computer unless MOBIUM_DESKTOP_HOST=1 is set, because it moves the real
-pointer.
+written. Run it on the signed-in desktop of the PC the app runs on. Mobium
+drives it with the real pointer and keyboard: leave them alone until the
+tests end.
 """
 import json
 import os

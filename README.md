@@ -312,19 +312,20 @@ xcodebuild -project MorphoMarket.xcodeproj -scheme MorphoMarketMac -configuratio
   -destination 'generic/platform=macOS' -derivedDataPath build build
 ```
 
-Then open `build/Build/Products/Release/Morpho Market.app` in a macOS
-virtual machine, and run the shared tests there:
+Then open `build/Build/Products/Release/Morpho Market.app` and run the shared
+tests on the same Mac. Mobium uses its real pointer and keyboard, so leave
+them alone until the tests end. Releases up to 0.2.0rc2 drive only a Mac that
+is a virtual machine; Mobium's main branch drives the Mac it runs on:
 
 ```sh
 tests/mac.sh
 ```
 
 It leaves out the steps that put a phone's on-screen keyboard away. 25 of
-the 27 tests pass on macOS 26.6.2, with Mobium 0.2.0rc2. The other two ask
-for what Mobium does not do on a Mac: switching dark mode, and setting a
-two-thumb slider. With `tax-before-discount` and `stale-badge` switched on,
-three more tests fail, as they should. It has been run in a virtual machine
-only.
+the 27 tests pass on macOS 26.6.2 in a virtual machine, with Mobium
+0.2.0rc2. The other two ask for what Mobium does not do on a Mac: switching
+dark mode, and setting a two-thumb slider. With `tax-before-discount` and
+`stale-badge` switched on, three more tests fail, as they should.
 
 ## On Windows
 
@@ -346,14 +347,15 @@ bin\Release\net10.0-windows\MorphoMarket.exe --check ..\spec\pricing-cases.json 
 start bin\Release\net10.0-windows\MorphoMarket.exe
 ```
 
-Then, in a Windows virtual machine, signed in and unlocked:
+Then, on the same PC, signed in and unlocked, with its mouse and keyboard
+left alone until the tests end:
 
 ```bat
 python tests\windows.py
 ```
 
-25 of the 27 shared tests pass on Windows 11 on ARM, with a development
-build of Mobium: no release drives Windows yet. The other two ask for what
+25 of the 27 shared tests pass on Windows 11 on ARM, in a virtual machine,
+with Mobium built from its main branch: no release drives Windows yet. The other two ask for what
 it does not do there: switching dark mode, and setting a two-thumb slider.
 With `tax-before-discount` and `stale-badge` switched on, three more tests
 fail, as they should.

@@ -5,8 +5,8 @@
 #
 # The steps that put a phone's on-screen keyboard away are left out: a Mac
 # has none, and Mobium refuses them there. Every other step runs as written.
-# Run it in a macOS virtual machine: Mobium refuses any other Mac unless
-# MOBIUM_DESKTOP_HOST=1 is set, because it moves the real pointer.
+# Mobium drives this Mac with its real pointer and keyboard: leave them alone
+# until the tests end.
 set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"
 WORK="$(mktemp -d)"
