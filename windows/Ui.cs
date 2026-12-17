@@ -117,11 +117,16 @@ static class Ui
         return p;
     }
 
-    /// <summary>One thing at the left and one at the right.</summary>
-    public static DockPanel Ends(UIElement left, UIElement right)
+    /// <summary>
+    /// One thing at the left and one at the right, read in that order: a
+    /// DockPanel needs the right one first, and a screen reader then said
+    /// each amount before what it is.
+    /// </summary>
+    public static Grid Ends(UIElement left, UIElement right)
     {
-        DockPanel.SetDock(right, Dock.Right);
-        return new DockPanel { Children = { right, left } };
+        var g = new Grid { ColumnDefinitions = { new(), new() { Width = GridLength.Auto } }, Children = { left, right } };
+        Grid.SetColumn(right, 1);
+        return g;
     }
 
     public static ScrollViewer Scroll(UIElement content, string? id) => new ScrollViewer
