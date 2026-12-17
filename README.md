@@ -293,6 +293,73 @@ One test changed for the panel: "out of stock" scrolls to Add to Cart, which
 sits below the fold on a panel (#5). It has been run on the simulator only,
 not a real headset.
 
+## On a Mac
+
+The Mac app is the iPhone app's model and screens, compiled for macOS
+(`ios/MorphoMarketMac/`), in a window with a sidebar, a Store menu and its
+shortcuts. The ids and the app id, `dev.mobium.shop`, are the iPhone's, so
+the shared tests drive it.
+
+| | |
+| --- | --- |
+| <img src="docs/media/mac-catalog.png" width="400" alt="The store on a Mac: a sidebar with Shop, Cart and Orders, and the catalog in four columns"> | <img src="docs/media/mac-product.png" width="400" alt="The Logo Tee on a Mac: the photograph beside its sizes, quantity and Add to cart"> |
+
+Build it with Xcode and XcodeGen, from `ios/`:
+
+```sh
+xcodegen generate
+xcodebuild -project MorphoMarket.xcodeproj -scheme MorphoMarketMac -configuration Release \
+  -destination 'generic/platform=macOS' -derivedDataPath build build
+```
+
+Then open `build/Build/Products/Release/Morpho Market.app` and run the shared
+tests on the same Mac. Mobium uses its real pointer and keyboard, so leave
+them alone until the tests end. Releases up to 0.2.0rc2 drive only a Mac that
+is a virtual machine; Mobium's main branch drives the Mac it runs on:
+
+```sh
+tests/mac.sh
+```
+
+It leaves out the steps that put a phone's on-screen keyboard away. 25 of
+the 27 tests pass on macOS 26.6.2 in a virtual machine, with Mobium
+0.2.0rc2. The other two ask for what Mobium does not do on a Mac: switching
+dark mode, and setting a two-thumb slider. With `tax-before-discount` and
+`stale-badge` switched on, three more tests fail, as they should.
+
+## On Windows
+
+The Windows app is a separate one (`windows/`, C# and WPF), with the same
+catalog, pricing rules and ids, in a window with a sidebar, a Store menu and
+its shortcuts.
+
+| | |
+| --- | --- |
+| <img src="docs/media/windows-catalog.png" width="400" alt="The store on Windows: a sidebar with Shop, Cart and Orders, and the catalog in four columns"> | <img src="docs/media/windows-product.png" width="400" alt="The Logo Tee on Windows: the photograph beside its sizes, quantity and Add to cart"> |
+
+Build it on Windows with the .NET 10 SDK, from `windows/`, check its pricing
+against the spec, and start it once, which registers its name and its
+`mobiumshop://` links for your account:
+
+```bat
+dotnet build -c Release
+bin\Release\net10.0-windows\MorphoMarket.exe --check ..\spec\pricing-cases.json | more
+start bin\Release\net10.0-windows\MorphoMarket.exe
+```
+
+Then, on the same PC, signed in and unlocked, with its mouse and keyboard
+left alone until the tests end:
+
+```bat
+python tests\windows.py
+```
+
+25 of the 27 shared tests pass on Windows 11 on ARM, in a virtual machine,
+with Mobium built from its main branch: no release drives Windows yet. The other two ask for what
+it does not do there: switching dark mode, and setting a two-thumb slider.
+With `tax-before-discount` and `stale-badge` switched on, three more tests
+fail, as they should.
+
 ## In a car
 
 There is no car build either: the Android app runs unchanged on Android

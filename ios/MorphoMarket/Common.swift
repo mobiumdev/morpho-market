@@ -103,6 +103,7 @@ struct ShopLayout {
     var catalogImageHeight: CGFloat = 100
     /// The product page as two panes, the photograph beside the details.
     var wideProduct = false
+    var wideImageSize: CGFloat = 560
     /// Where a remote drives the app, as on a TV.
     var remote = false
 }
@@ -131,6 +132,9 @@ struct Screen: ViewModifier {
         #if os(tvOS)
         // A TV's bar is the shell's, and the remote's Menu is Back.
         content
+        #elseif os(macOS)
+        // A Mac's title and Back are the shell's, beside its sidebar.
+        content.navigationBarBackButtonHidden(true)
         #else
         content
             .navigationBarTitleDisplayMode(.inline)
@@ -211,9 +215,15 @@ struct ProductImage: View {
     var body: some View {
         Color.clear
             .overlay {
+                #if os(macOS)
+                if let photo = NSImage(named: "product_\(id).jpg") {
+                    Image(nsImage: photo).resizable().scaledToFill()
+                }
+                #else
                 if let photo = UIImage(named: "product_\(id).jpg") {
                     Image(uiImage: photo).resizable().scaledToFill()
                 }
+                #endif
             }
             .clipShape(RoundedRectangle(cornerRadius: 12))
             .accessibilityHidden(true)
@@ -298,9 +308,9 @@ extension View {
     }
 }
 
-/// A card's background, from the system on a phone; tvOS has no grouped colors.
+/// A card's background, from the system on a phone; tvOS and macOS have no grouped colors.
 var cardBackground: Color {
-    #if os(tvOS)
+    #if os(tvOS) || os(macOS)
     Color.gray.opacity(0.15)
     #else
     Color(.secondarySystemBackground)
