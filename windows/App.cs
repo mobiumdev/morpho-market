@@ -37,8 +37,14 @@ static class Program
         app.ThemeMode = ThemeMode.System;
 #pragma warning restore WPF0001
         var window = new MainWindow();
-        _ = Listen(window);
-        if (link is not null) window.Loaded += (_, _) => window.Follow(link);
+        // Once the window is up: before it, what waits for a link would go on
+        // outside the window's thread. Awaited, so that a failure is not lost.
+        window.Loaded += async (_, _) =>
+        {
+            var listening = Listen(window);
+            if (link is not null) window.Follow(link);
+            await listening;
+        };
         return app.Run(window);
     }
 

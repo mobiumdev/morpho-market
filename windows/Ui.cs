@@ -181,7 +181,7 @@ static class Ui
     {
         var w = new Window
         {
-            Owner = owner, Title = "Morpho Market", WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            Owner = owner, Title = "Please confirm", WindowStartupLocation = WindowStartupLocation.CenterOwner,
             SizeToContent = SizeToContent.WidthAndHeight, ResizeMode = ResizeMode.NoResize, ShowInTaskbar = false, MinWidth = 320,
         };
         var buttons = Row(8, Button(yes, yesId, () => w.DialogResult = true));

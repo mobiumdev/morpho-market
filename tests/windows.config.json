@@ -1,0 +1,6 @@
+{
+  "testDir": ".",
+  "projects": [
+    {"name": "windows", "device": "windows", "driver": "windows"}
+  ]
+}
