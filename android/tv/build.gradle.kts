@@ -16,8 +16,8 @@ android {
         // Fire OS 6 is Android 7.1 (API 25); Fire OS 7 is Android 9, Fire OS 8 Android 11.
         minSdk = 25
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "1.1.0"
     }
 
     buildTypes {
