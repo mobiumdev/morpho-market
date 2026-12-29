@@ -24,8 +24,8 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: Morpho Market
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
-        MARKETING_VERSION: "0.1.0"
-        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "1.1.0"
+        CURRENT_PROJECT_VERSION: "2"
     info:
       path: MorphoMarket/Info.plist
       properties:
@@ -49,8 +49,8 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: Morpho Market
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
-        MARKETING_VERSION: "0.1.0"
-        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "1.1.0"
+        CURRENT_PROJECT_VERSION: "2"
     info:
       path: MorphoMarketTV/Info.plist
       properties:
@@ -73,8 +73,8 @@ targets:
         PRODUCT_NAME: Morpho Market
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: Morpho Market
-        MARKETING_VERSION: "0.1.0"
-        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "1.1.0"
+        CURRENT_PROJECT_VERSION: "2"
         CODE_SIGN_IDENTITY: "-"
     info:
       path: MorphoMarketMac/Info.plist
