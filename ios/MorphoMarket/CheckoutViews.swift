@@ -221,6 +221,8 @@ struct ReviewView: View {
                     Text(e).foregroundStyle(.red).accessibilityIdentifier("paymentError")
                 }
                 Button {
+                    // `disabled` waits for the next update, and a second tap can land before it.
+                    guard checkout.placing == 0 || shop.bug("double-order") else { return }
                     // What is placed is the cart as it is at the tap.
                     let lines = shop.cart, code = shop.code, times = shop.codeTimes
                     let m = checkout.method, address = checkout.address, card = checkout.card.number

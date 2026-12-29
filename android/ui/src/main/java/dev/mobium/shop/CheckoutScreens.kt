@@ -249,7 +249,9 @@ fun ReviewScreen(shop: Shop, checkout: CheckoutState, onPlaced: (Order) -> Unit)
             }
             val busy = checkout.placing > 0
             Button(
-                onClick = {
+                onClick = place@{
+                    // `enabled` waits for the next frame, and a second tap can land before it.
+                    if (checkout.placing > 0 && !shop.bug("double-order")) return@place
                     // What is placed is the cart as it is at the tap.
                     val lines = shop.cart.toList()
                     val code = shop.code
