@@ -8,7 +8,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>Dev.Mobium.Shop</RootNamespace>
     <AssemblyName>MorphoMarket</AssemblyName>
-    <Version>1.1.0</Version>
+    <Version>1.1.1</Version>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>
