@@ -77,6 +77,20 @@ private struct Field: View {
     let error: String?
     var keyboard: UIKeyboardType = .default
     var secret = false
+    var format: (String) -> String = { $0 }
+
+    /// Formats after every key, one turn later: SwiftUI can skip an onChange
+    /// when two keys land in one update, and a field being typed in does not
+    /// show text changed while it is still storing the key.
+    private var formatted: Binding<String> {
+        Binding(get: { text }, set: { typed in
+            text = typed
+            DispatchQueue.main.async {
+                let f = format(text)
+                if f != text { text = f }
+            }
+        })
+    }
 
     /// tvOS answers an email keyboard with a screen of its own first, the
     /// email addresses the TV has been given before, so what select opens
@@ -94,9 +108,9 @@ private struct Field: View {
         VStack(alignment: .leading, spacing: 2) {
             Group {
                 if secret {
-                    SecureField(label, text: $text)
+                    SecureField(label, text: formatted)
                 } else {
-                    TextField(label, text: $text)
+                    TextField(label, text: formatted)
                 }
             }
             .roundedField()
@@ -132,11 +146,8 @@ struct AddressView: View {
                     }
                     if let e = errors["state"] { Text(e).font(.caption).foregroundStyle(.red).accessibilityIdentifier("error_state") }
                     Text("We ship to CA, NY, OR, TX and WA.").font(.caption)
-                    Field(id: "zip", label: "ZIP code", text: $checkout.address.zip, error: errors["zip"], keyboard: .numberPad)
-                        .onChange(of: checkout.address.zip) { _, v in
-                            let d = String(digitsOf(v).prefix(5))
-                            if d != v { checkout.address.zip = d }
-                        }
+                    Field(id: "zip", label: "ZIP code", text: $checkout.address.zip, error: errors["zip"], keyboard: .numberPad,
+                          format: { String(digitsOf($0).prefix(5)) })
                 }
                 Field(id: "email", label: "Email for the receipt", text: $checkout.address.email, error: errors["email"],
                       keyboard: .emailAddress)
@@ -163,16 +174,10 @@ struct PaymentView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Test cards only: nothing is charged.").font(.caption)
-                Field(id: "cardNumber", label: "Card number", text: $checkout.card.number, error: errors["cardNumber"], keyboard: .numberPad)
-                    .onChange(of: checkout.card.number) { _, v in
-                        let f = groupCard(String(digitsOf(v).prefix(16)))
-                        if f != v { checkout.card.number = f }
-                    }
-                Field(id: "cardExpiry", label: "Expiry (MM/YY)", text: $checkout.card.expiry, error: errors["cardExpiry"], keyboard: .numberPad)
-                    .onChange(of: checkout.card.expiry) { _, v in
-                        let f = slashExpiry(String(digitsOf(v).prefix(4)))
-                        if f != v { checkout.card.expiry = f }
-                    }
+                Field(id: "cardNumber", label: "Card number", text: $checkout.card.number, error: errors["cardNumber"], keyboard: .numberPad,
+                      format: { groupCard(String(digitsOf($0).prefix(16))) })
+                Field(id: "cardExpiry", label: "Expiry (MM/YY)", text: $checkout.card.expiry, error: errors["cardExpiry"], keyboard: .numberPad,
+                      format: { slashExpiry(String(digitsOf($0).prefix(4))) })
                 Field(id: "cardCvc", label: "Security code", text: $checkout.card.cvc, error: errors["cardCvc"],
                       keyboard: .numberPad, secret: true)
                 Field(id: "cardName", label: "Name on card", text: $checkout.card.name, error: errors["cardName"])
